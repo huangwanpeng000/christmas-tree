@@ -23,7 +23,9 @@ jobs:
         run: |
           mkdir -p site
           curl -fsSL https://raw.githubusercontent.com/Hwescon/christmas-tree-v17.6/main/index.html -o site/index.html
-          ls -lh site
+          # jsDelivr 主域名在部分网络下连不上，改用 fastly 节点
+          sed -i 's#https://cdn.jsdelivr.net#https://fastly.jsdelivr.net#g' site/index.html
+          grep -c 'fastly.jsdelivr.net' site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
