@@ -1,5 +1,6 @@
 name: Deploy Christmas Tree to Pages
 
+# 部署来源：Hwescon/christmas-tree-v17.6（单文件 index.html）
 on:
   push:
     branches: [main]
